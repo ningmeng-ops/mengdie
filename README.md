@@ -1,40 +1,31 @@
 # 梦蝶（MengDie）
 
-夸克网盘桌面客户端：扫码登录、文件浏览、在线播放、批量下载、磁力串流。
-基于 Kotlin + Compose Desktop（JVM），当前仅提供 Windows 桌面端。
+Windows 桌面客户端：网盘 + 浏览器 + 播放器，纯本地运行，不带任何内容源。
 
-> **本软件不提供任何音视频内容。**
-> 所有文件均来自用户自己的网盘账号，或用户主动添加的本地 / 网络地址。
+## 下载
 
-## 能力
+**[梦蝶 v1.0.0（Windows x64）](https://github.com/ningmeng-ops/mengdie/releases/download/v1.0.0/MengDie-windows-x64-1.0.0.jar)**
 
-- **夸克网盘**：扫码登录、目录浏览、在线播放、批量下载、转存
-- **播放器**：内嵌 mpv，硬件解码，直链加速（实测峰值 10.9MB/s）
-- **磁力**：边下边播，Gopeed 内核
-- **内置浏览器**：地址栏空白，由用户自行输入网址
+需要 Java 17+：
 
-## 速度策略（当前最优，勿动）
-
-- **下载器**：夸克 256KB 缓冲 + HTTP/2 + 1024 在飞 + 慢连接 24KB/s·8s 抢占
-- **播放器**：HTTP/2 + 1024 并发；缓存不足时冲刺取数，超过 256MB 回落巡航
-- **全局看门狗** `util/GlobalWatchdog.kt`：失败风暴或停滞时分级拉回
-  （熔断冷却 → 换连接/切协议 → 重置管线）
-- **日志** `util/Log.kt`：单后台线程异步批量写盘，按 TAG 限流
-
-## 构建
-
-```bash
-# 本机 JDK
-export JAVA_HOME="C:/Users/Administrator/AppData/Local/jdk-portable/jdk-17.0.14+7"
-# 编译
-java -cp gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain :desktop:compileKotlin --offline --console=plain
-# 打包可运行 jar
-java -cp gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain :desktop:packageUberJarForCurrentOS --offline --console=plain
-# 产物：desktop/build/compose/jars/MengDie-windows-x64-1.0.0.jar
 ```
+java -jar MengDie-windows-x64-1.0.0.jar
+```
+
+## 功能
+
+- **网盘**：夸克登录、文件浏览、在线播放
+- **浏览器**：内嵌 Chromium（手机 UA），网盘分享页文件旁可一键播放
+- **插件**：纯 JSON 配置，出厂为空，由你自己导入
+- **播放器**：内嵌 mpv，免转存直链播放，支持磁力
 
 ## 说明
 
-- 本软件免费提供，不收费、不含广告。
-- 不收集用户数据，网盘凭证仅保存在本机。
-- 请仅用于管理你有权访问的文件。
+- 免费，无广告
+- 不含任何内容源。内容来自你自己的网盘，以及你自己安装的插件
+- 插件指向的第三方站点与本软件无关
+- 请确认你对自己访问的内容拥有合法权利
+
+## 许可
+
+专有软件，保留所有权利。详见 [LICENSE](LICENSE)。
